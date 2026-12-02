@@ -1,5 +1,10 @@
 # Changelog
 
+## Uses neo_color 2.0's `neutral` palette
+
+The SEO panel and analysis UI use `neutral-*` utilities and `--color-neutral-*` in place of
+`base-*`. Needs neo_color 2.0.
+
 ## 2.0: built for neo_alchemist 2.0's editor
 
 neo_seo 2.0 requires neo_alchemist 2.0 or later, and neo_alchemist 2.0 conflicts with neo_seo 1.x,
