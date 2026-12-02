@@ -3,7 +3,7 @@
 ## Uses neo_color 2.0's `neutral` palette
 
 The SEO panel and analysis UI use `neutral-*` utilities and `--color-neutral-*` in place of
-`base-*`. Needs neo_color 2.0.
+`base-*`. Requires `jacerider/neo_color: ^2`.
 
 ## 2.0: built for neo_alchemist 2.0's editor
 

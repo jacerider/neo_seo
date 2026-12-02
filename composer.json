@@ -21,7 +21,8 @@
     "drupal/token": "^1",
     "jacerider/neo": "^1",
     "jacerider/neo_settings": "^1",
-    "jacerider/neo_tooltip": "^1"
+    "jacerider/neo_tooltip": "^1",
+    "jacerider/neo_color": "^2"
   },
   "conflict": {
     "jacerider/neo_alchemist": "<2"
