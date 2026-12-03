@@ -89,14 +89,15 @@ class ImageMedia {
     }
     $storage = $this->entityTypeManager->getStorage('media');
     foreach ($this->entityTypeManager->getStorage('media_type')->loadMultiple() as $type) {
-      $field = $type->getSource()->getConfiguration()['source_field'] ?? '';
-      if ($field === '') {
+      $field = $type->getSource()->getSourceFieldDefinition($type);
+      // Not every source is a file: a remote video's is its URL.
+      if ($field?->getSetting('target_type') !== 'file') {
         continue;
       }
       $ids = $storage->getQuery()
         ->accessCheck(FALSE)
         ->condition('bundle', $type->id())
-        ->condition($field . '.target_id', $file->id())
+        ->condition($field->getName() . '.target_id', $file->id())
         ->sort('mid')
         ->range(0, 1)
         ->execute();

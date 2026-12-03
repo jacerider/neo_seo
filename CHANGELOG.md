@@ -1,5 +1,10 @@
 # Changelog
 
+## The image check works beside remote videos
+
+Finding an image's media item failed on a site with a media type whose source is not a file, such
+as a remote video.
+
 ## Uses neo_color 2.0's `neutral` palette
 
 The SEO panel and analysis UI use `neutral-*` utilities and `--color-neutral-*` in place of

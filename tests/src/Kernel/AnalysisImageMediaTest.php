@@ -95,6 +95,17 @@ class AnalysisImageMediaTest extends NeoSeoKernelTestBase {
   }
 
   /**
+   * A media type whose source is no file (a remote video's URL) is passed over.
+   */
+  public function testSourceWithoutFile(): void {
+    // Sorted ahead of the image type, so the lookup meets it first.
+    $this->createMediaType('oembed:video', ['id' => 'a_remote_video']);
+    $public = $this->container->get('stream_wrapper_manager')->getViaScheme('public')->getDirectoryPath();
+    $media = $this->lookup()->media('/' . $public . '/2026-07/civic-building.jpg');
+    $this->assertSame($this->media->id(), $media?->id());
+  }
+
+  /**
    * Opened from the panel in a modal, the media form saves over AJAX.
    */
   public function testModalSave(): void {
