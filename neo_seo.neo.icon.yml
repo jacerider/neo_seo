@@ -6,9 +6,11 @@ group.seo:
   word: seo
   icon: file-search
   prefix: group
+# `share` is the name in Font Awesome 5 and 6 alike: 6's `share-nodes` is
+# `share-alt` in 5, and a library built from either lacks the other.
 group.search_social:
   exact: 'search & social'
-  icon: share-nodes
+  icon: share
   prefix: group
 group.readability:
   exact: readability
