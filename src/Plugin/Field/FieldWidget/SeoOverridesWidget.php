@@ -91,7 +91,6 @@ class SeoOverridesWidget extends WidgetBase {
     $element += [
       '#type' => 'container',
       '#attributes' => ['class' => ['neo-seo-overrides']],
-      '#neo_seo_group' => isset($form['advanced']) ? 'advanced' : NULL,
       '#neo_seo_sections' => [
         'search_social' => [
           '#title' => $this->t('Search & social'),
@@ -212,8 +211,8 @@ class SeoOverridesWidget extends WidgetBase {
    *
    * Each control keeps the name it has outside a section: its #parents are
    * set before it moves, so the sections add nothing to them. The sections
-   * start closed. With no sections (the Alchemist panel's form) the controls
-   * stay where they are.
+   * start closed, in the form's sidebar ("advanced") when it has one. With no
+   * sections (the Alchemist panel's form) the controls stay where they are.
    */
   public static function processSections(array $element, FormStateInterface $form_state, array &$complete_form): array {
     $sections = $element['#neo_seo_sections'] ?? [];
@@ -223,11 +222,15 @@ class SeoOverridesWidget extends WidgetBase {
     uasort($sections, fn(array $a, array $b) => ($a['#weight'] ?? 0) <=> ($b['#weight'] ?? 0));
     $first = (string) array_key_first($sections);
     $children = Element::children($element);
+    // The form's sidebar, looked for once the form is whole: some forms add
+    // it after the widgets are built (commerce's product form does).
+    $group = $element['#neo_seo_group']
+      ?? (isset($complete_form['advanced']) ? 'advanced' : NULL);
     foreach ($sections as $id => $section) {
       $element[$id] = $section + [
         '#type' => 'details',
         '#open' => FALSE,
-        '#group' => $element['#neo_seo_group'] ?? NULL,
+        '#group' => $group,
         '#attributes' => [
           'class' => ['neo-seo-section', 'neo-seo-section--' . Html::getClass($id)],
           'data-neo-seo-section-wrapper' => $id,

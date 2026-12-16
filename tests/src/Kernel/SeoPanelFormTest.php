@@ -7,6 +7,7 @@ namespace Drupal\Tests\neo_seo\Kernel;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Render\Element;
+use Drupal\neo_seo\Plugin\Field\FieldWidget\SeoOverridesWidget;
 use Drupal\neo_seo\SeoOverrides;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
@@ -129,6 +130,34 @@ class SeoPanelFormTest extends NeoSeoKernelTestBase {
     $this->assertSame(['keyphrase', 'cornerstone'], Element::children($element['seo']));
     $this->assertSame('neo_seo[0][title]', $element['search_social']['title']['#name']);
     $this->assertSame('neo_seo[0][keyphrase]', $element['seo']['keyphrase']['#name']);
+  }
+
+  /**
+   * A sidebar the form adds after its widgets still takes the sections.
+   *
+   * Commerce's product form builds its "advanced" sidebar once the widgets
+   * are built, so the widget cannot see it; the sections find it as the
+   * form is processed.
+   */
+  public function testSidebarAddedAfterTheWidgets(): void {
+    $element = [
+      '#parents' => ['neo_seo', 0],
+      '#neo_seo_sections' => [
+        'search_social' => ['#title' => 'Search & social'],
+        'seo' => ['#title' => 'SEO', '#weight' => 1],
+      ],
+      'title' => ['#type' => 'textfield'],
+    ];
+    $process = [SeoOverridesWidget::class, 'processSections'];
+    $form = ['advanced' => ['#type' => 'container']];
+    $sidebar = $process($element, new FormState(), $form);
+    foreach (['search_social', 'seo'] as $id) {
+      $this->assertSame('advanced', $sidebar[$id]['#group'], "$id is in the sidebar.");
+    }
+
+    $form = [];
+    $none = $process($element, new FormState(), $form);
+    $this->assertNull($none['seo']['#group'], 'Without a sidebar the sections stay in place.');
   }
 
   /**
